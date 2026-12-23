@@ -11699,6 +11699,18 @@ function _cierreTuboChange(sel){
   const card=sel.closest(".cierre-card");
   const found=_cierreFindTuboInst(sel.value);
   if(found){
+    const largoSolicitado=parseFloat(card?.dataset.largo);
+    const enviadoSolicitado=parseFloat(card?.dataset.enviado);
+    const largoTubo=instTot(found.inst,found.tubo);
+    if(!isNaN(enviadoSolicitado)&&enviadoSolicitado>0&&Math.abs(enviadoSolicitado-largoTubo)>0.01){
+      const continuar=confirm(`TE EQUIVOCASTE IMBECIL\n\nSe enviaron ${enviadoSolicitado} mm, pero elegiste un tubo de ${largoTubo} mm.\n\n¿Quieres mantener esta selección de todos modos?`);
+      if(!continuar){
+        sel.value="";
+        if(card) card.dataset.materialExacto="";
+        _cierreCalc(sel);
+        return;
+      }
+    }
     const nombre=_nombreMaterialTubo(found.tubo,"");
     const titulo=card?.querySelector("div[style*='text-transform:uppercase'] strong");
     if(titulo) titulo.textContent=nombre;
