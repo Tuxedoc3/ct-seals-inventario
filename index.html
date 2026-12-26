@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CT Seals — Inventario & Almacenes</title>
+<link rel="icon" type="image/jpeg" href="ct-seal-logo.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +83,8 @@ body{background:var(--bg-main);font-family:'Inter',system-ui,-apple-system,"Sego
 .layout{display:flex;min-height:100vh}
 .sidebar{width:230px;background:var(--bg-sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
 .sidebar-logo{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.sidebar-logo .icon{width:34px;height:34px;background:linear-gradient(135deg,var(--red),var(--red-dark));border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(239,68,68,.3)}
+.sidebar-logo .icon{width:42px;height:34px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.3);overflow:hidden}
+.brand-logo-img{width:100%;height:100%;object-fit:contain;display:block}
 .sidebar-logo h1{font-size:14px;font-weight:600;color:var(--text-strong);letter-spacing:-.2px}
 .sidebar-logo span{font-size:10px;color:var(--text-faint);display:block}
 .sidebar-nav{padding:10px 8px;flex:1;overflow-y:auto}
@@ -598,7 +600,8 @@ html[data-theme="dark"] thead th{background:#161a23}
 :root{ --brand:#3d8bee; --brand-dark:#2f7fe0; }
 html[data-theme="light"]{ --brand:#2563c9; --brand-dark:#1e4fa8; }
 /* Logo, menú activo, títulos, foco, paginación y botón principal → azul de marca */
-.sidebar-logo .icon,.login-logo-icon{ background:linear-gradient(135deg,var(--brand),var(--brand-dark)); box-shadow:0 0 22px rgba(61,139,238,.45); }
+.sidebar-logo .icon{ background:#fff!important; box-shadow:0 0 18px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.35); }
+.login-logo-icon{ background:#fff!important; box-shadow:0 0 18px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.35); }
 .nav-item.active{ background:linear-gradient(90deg,rgba(61,139,238,.18),rgba(61,139,238,.05)); color:#8ab8f6; box-shadow:inset 3px 0 0 var(--brand); }
 .nav-item.active i{ filter:drop-shadow(0 0 6px rgba(61,139,238,.5)); }
 .card-title::before{ background:linear-gradient(180deg,var(--brand),var(--brand-dark)); }
@@ -628,7 +631,7 @@ html[data-theme="light"]{ --brand:#2563c9; --brand-dark:#1e4fa8; }
 <div id="loginScreen">
   <div class="login-box">
     <div class="login-logo">
-      <div class="login-logo-icon"><i class="ti ti-package"></i></div>
+      <div class="login-logo-icon" style="background:#fff;overflow:hidden;border-radius:10px"><img class="brand-logo-img" src="ct-seal-logo.jpg" alt="CT Seal"></div>
       <div><div class="login-title">CT Seals</div><div class="login-sub">Inventario & Almacenes</div></div>
     </div>
     <div class="login-card">
@@ -673,12 +676,12 @@ html[data-theme="light"]{ --brand:#2563c9; --brand-dark:#1e4fa8; }
 <div class="layout" id="app" style="display:none">
   <header class="mobile-topbar">
     <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú"><i class="ti ti-menu-2"></i></button>
-    <div class="mobile-topbar-logo"><i class="ti ti-package"></i><span>CT Seals</span></div>
+    <div class="mobile-topbar-logo"><img class="brand-logo-img" src="ct-seal-logo.jpg" alt="CT Seal" style="width:28px;height:22px;background:#fff;border-radius:4px"><span>CT Seals</span></div>
   </header>
   <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMobileMenu()"></div>
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <div class="icon"><i class="ti ti-package" style="color:#fff;font-size:16px"></i></div>
+      <div class="icon"><img class="brand-logo-img" src="ct-seal-logo.jpg" alt="CT Seal"></div>
       <div><h1>CT Seals</h1><span>Inventario & Almacenes</span></div>
     </div>
     <div class="sidebar-nav" id="sidebarNav"></div>
@@ -1722,6 +1725,20 @@ html[data-theme="light"]{ --brand:#2563c9; --brand-dark:#1e4fa8; }
       <button class="btn btn-ghost" onclick="closeModal('modalCierre')">Cerrar ventana</button>
       <button class="btn btn-amber" id="btnReabrirOp" style="display:none" onclick="reabrirOpCompleta()" title="Devolver mm al stock y dejar todas las líneas pendientes"><i class="ti ti-rotate"></i>Reabrir OP</button>
       <button class="btn btn-green" id="btnFinalizarOp" onclick="finalizarOp()"><i class="ti ti-flag-check"></i>Finalizar OP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ALERTA: medida enviada vs tubo seleccionado -->
+<div class="modal-overlay" id="modalAlertaTubo" style="display:none;z-index:500;background:rgba(3,8,20,.82)">
+  <div class="modal" style="max-width:560px;border:1px solid #5b9bd5;box-shadow:0 0 28px rgba(91,155,213,.28);background:linear-gradient(145deg,#111d31,#172236)">
+    <div style="text-align:center;padding:8px 10px 4px">
+      <div style="font-size:25px;font-weight:800;color:#ff5b5b;letter-spacing:.3px;margin-bottom:14px">TE EQUIVOCASTE IMBECIL</div>
+      <div id="alertaTuboTexto" style="font-size:15px;line-height:1.6;color:#f1f5f9"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:center;gap:12px;border-top:0;margin-top:8px">
+      <button class="btn btn-blue" id="btnAlertaTuboAceptar" onclick="resolverAlertaTubo(true)" style="min-width:120px">Aceptar</button>
+      <button class="btn btn-ghost" onclick="resolverAlertaTubo(false)" style="min-width:150px;color:#f8fafc;border-color:#5b9bd5">Cancelar</button>
     </div>
   </div>
 </div>
@@ -11693,32 +11710,49 @@ function _cierreFindTuboInst(tuboVal){
   return null;
 }
 
-// En el cierre la OP empieza con un material genérico. Al escoger el tubo
-// mostramos inmediatamente la variante exacta, sin cambiar el buscador previo.
+let _alertaTuboState=null;
+function resolverAlertaTubo(aceptar){
+  const s=_alertaTuboState;
+  _alertaTuboState=null;
+  document.getElementById("modalAlertaTubo").style.display="none";
+  if(!s)return;
+  if(!aceptar){s.sel.value="";s.card.dataset.materialExacto="";_cierreCalc(s.sel);return;}
+  _cierreTuboAplicar(s.sel,s.card,s.found);
+}
+function _abrirAlertaTubo(sel,card,found,texto){
+  _alertaTuboState={sel,card,found};
+  document.getElementById("alertaTuboTexto").innerHTML=texto;
+  document.getElementById("modalAlertaTubo").style.display="flex";
+}
+function _cierreTuboAplicar(sel,card,found){
+  const largoTubo=instTot(found.inst,found.tubo);
+  const mmRestantes=Math.max(0,largoTubo-(found.inst.altura_usada||0));
+  const enviado=parseFloat(card?.dataset.enviado)||0;
+  const devuelto=parseFloat(card?.querySelector(".ck-dev")?.value)||0;
+  const consumoPrevisto=Math.max(0,enviado-devuelto);
+  if(consumoPrevisto>mmRestantes){
+    alert(`TE EQUIVOCASTE IMBECIL\n\nNecesitas ${consumoPrevisto} mm, pero este tubo solo tiene ${mmRestantes} mm disponibles.`);
+    sel.value="";card.dataset.materialExacto="";_cierreCalc(sel);return;
+  }
+  const nombre=_nombreMaterialTubo(found.tubo,"");
+  const titulo=card?.querySelector("div[style*='text-transform:uppercase'] strong");
+  if(titulo) titulo.textContent=nombre;
+  card.dataset.materialExacto=nombre;
+  _cierreCalc(sel);
+}
+// Al elegir el tubo, compara ENVIADO contra la medida física del tubo.
 function _cierreTuboChange(sel){
   const card=sel.closest(".cierre-card");
   const found=_cierreFindTuboInst(sel.value);
-  if(found){
-    const largoSolicitado=parseFloat(card?.dataset.largo);
-    const enviadoSolicitado=parseFloat(card?.dataset.enviado);
-    const largoTubo=instTot(found.inst,found.tubo);
-    if(!isNaN(enviadoSolicitado)&&enviadoSolicitado>0&&Math.abs(enviadoSolicitado-largoTubo)>0.01){
-      const continuar=confirm(`TE EQUIVOCASTE IMBECIL\n\nSe enviaron ${enviadoSolicitado} mm, pero elegiste un tubo de ${largoTubo} mm.\n\n¿Quieres mantener esta selección de todos modos?`);
-      if(!continuar){
-        sel.value="";
-        if(card) card.dataset.materialExacto="";
-        _cierreCalc(sel);
-        return;
-      }
-    }
-    const nombre=_nombreMaterialTubo(found.tubo,"");
-    const titulo=card?.querySelector("div[style*='text-transform:uppercase'] strong");
-    if(titulo) titulo.textContent=nombre;
-    card.dataset.materialExacto=nombre;
-  }else if(card){
-    card.dataset.materialExacto="";
+  if(!found){if(card)card.dataset.materialExacto="";_cierreCalc(sel);return;}
+  const largoTubo=instTot(found.inst,found.tubo);
+  const mmRestantes=Math.max(0,largoTubo-(found.inst.altura_usada||0));
+  const enviado=parseFloat(card?.dataset.enviado)||0;
+  if(enviado>0&&Math.abs(enviado-mmRestantes)>0.01){
+    _abrirAlertaTubo(sel,card,found,`Ingresaste <strong style="color:#f5c542">${enviado} mm</strong>, pero el tubo seleccionado tiene <strong style="color:#ff6b6b">${mmRestantes} mm disponibles</strong>.<br><span style="color:#cbd5e1">La medida disponible del tubo no coincide con la cantidad enviada.</span>`);
+    return;
   }
-  _cierreCalc(sel);
+  _cierreTuboAplicar(sel,card,found);
 }
 
 function _cierreCalc(inp){
