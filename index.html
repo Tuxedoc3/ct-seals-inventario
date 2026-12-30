@@ -1729,20 +1729,6 @@ html[data-theme="light"]{ --brand:#2563c9; --brand-dark:#1e4fa8; }
   </div>
 </div>
 
-<!-- ALERTA: medida enviada vs tubo seleccionado -->
-<div class="modal-overlay" id="modalAlertaTubo" style="display:none;z-index:500;background:rgba(3,8,20,.82)">
-  <div class="modal" style="max-width:560px;border:1px solid #5b9bd5;box-shadow:0 0 28px rgba(91,155,213,.28);background:linear-gradient(145deg,#111d31,#172236)">
-    <div style="text-align:center;padding:8px 10px 4px">
-      <div style="font-size:25px;font-weight:800;color:#ff5b5b;letter-spacing:.3px;margin-bottom:14px">TE EQUIVOCASTE IMBECIL</div>
-      <div id="alertaTuboTexto" style="font-size:15px;line-height:1.6;color:#f1f5f9"></div>
-    </div>
-    <div class="modal-footer" style="justify-content:center;gap:12px;border-top:0;margin-top:8px">
-      <button class="btn btn-blue" id="btnAlertaTuboAceptar" onclick="resolverAlertaTubo(true)" style="min-width:120px">Aceptar</button>
-      <button class="btn btn-ghost" onclick="resolverAlertaTubo(false)" style="min-width:150px;color:#f8fafc;border-color:#5b9bd5">Cancelar</button>
-    </div>
-  </div>
-</div>
-
 <!-- MODAL: Ranking de materiales consumidos -->
 <div class="modal-overlay" id="modalRanking" style="display:none">
   <div class="modal" style="max-width:680px">
@@ -11710,48 +11696,17 @@ function _cierreFindTuboInst(tuboVal){
   return null;
 }
 
-let _alertaTuboState=null;
-function resolverAlertaTubo(aceptar){
-  const s=_alertaTuboState;
-  _alertaTuboState=null;
-  document.getElementById("modalAlertaTubo").style.display="none";
-  if(!s)return;
-  if(!aceptar){s.sel.value="";s.card.dataset.materialExacto="";_cierreCalc(s.sel);return;}
-  _cierreTuboAplicar(s.sel,s.card,s.found);
-}
-function _abrirAlertaTubo(sel,card,found,texto){
-  _alertaTuboState={sel,card,found};
-  document.getElementById("alertaTuboTexto").innerHTML=texto;
-  document.getElementById("modalAlertaTubo").style.display="flex";
-}
 function _cierreTuboAplicar(sel,card,found){
-  const largoTubo=instTot(found.inst,found.tubo);
-  const mmRestantes=Math.max(0,largoTubo-(found.inst.altura_usada||0));
-  const enviado=parseFloat(card?.dataset.enviado)||0;
-  const devuelto=parseFloat(card?.querySelector(".ck-dev")?.value)||0;
-  const consumoPrevisto=Math.max(0,enviado-devuelto);
-  if(consumoPrevisto>mmRestantes){
-    alert(`TE EQUIVOCASTE IMBECIL\n\nNecesitas ${consumoPrevisto} mm, pero este tubo solo tiene ${mmRestantes} mm disponibles.`);
-    sel.value="";card.dataset.materialExacto="";_cierreCalc(sel);return;
-  }
   const nombre=_nombreMaterialTubo(found.tubo,"");
   const titulo=card?.querySelector("div[style*='text-transform:uppercase'] strong");
   if(titulo) titulo.textContent=nombre;
   card.dataset.materialExacto=nombre;
   _cierreCalc(sel);
 }
-// Al elegir el tubo, compara ENVIADO contra la medida física del tubo.
 function _cierreTuboChange(sel){
   const card=sel.closest(".cierre-card");
   const found=_cierreFindTuboInst(sel.value);
   if(!found){if(card)card.dataset.materialExacto="";_cierreCalc(sel);return;}
-  const largoTubo=instTot(found.inst,found.tubo);
-  const mmRestantes=Math.max(0,largoTubo-(found.inst.altura_usada||0));
-  const enviado=parseFloat(card?.dataset.enviado)||0;
-  if(enviado>0&&Math.abs(enviado-mmRestantes)>0.01){
-    _abrirAlertaTubo(sel,card,found,`Ingresaste <strong style="color:#f5c542">${enviado} mm</strong>, pero el tubo seleccionado tiene <strong style="color:#ff6b6b">${mmRestantes} mm disponibles</strong>.<br><span style="color:#cbd5e1">La medida disponible del tubo no coincide con la cantidad enviada.</span>`);
-    return;
-  }
   _cierreTuboAplicar(sel,card,found);
 }
 
